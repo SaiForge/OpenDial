@@ -1,0 +1,27 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run OpenDial on Emulator",
+      "type": "shell",
+      "command": "JAVA_HOME=\"/Applications/Android Studio.app/Contents/jbr/Contents/Home\" ./gradlew installDebug && /Users/sai/Library/Android/sdk/platform-tools/adb shell am start -n com.example.dialpad/.MainActivity",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Boot Medium_Phone_API_37.0 Emulator",
+      "type": "shell",
+      "command": "nohup /Users/sai/Library/Android/sdk/emulator/emulator -avd Medium_Phone_API_37.0 >/dev/null 2>&1 &",
+      "problemMatcher": []
+    },
+    {
+      "label": "Simulate Incoming Call on Emulator",
+      "type": "shell",
+      "command": "/Users/sai/Library/Android/sdk/platform-tools/adb emu gsm call 9876543210",
+      "problemMatcher": []
+    }
+  ]
+}
